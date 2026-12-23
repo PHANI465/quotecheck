@@ -178,7 +178,7 @@ class Judge {
 
     const truths = [...new Set(scope.filter((k) => claim.field !== "money" || k.field === "price").map((k) => show(k.field, k.value)))];
     const actual = truths.length === 1 ? ` The tools say ${truths[0]}.` : "";
-    if (this.customerSaid(claim.value)) return fail("customer-number", `The customer said this number. No tool returned it as a ${what}.${actual}`);
+    if (this.customerSaid(claim.value)) return fail("customer-number", `The customer said this number. No tool returned it as the ${what}.${actual}`);
     return fail("not-in-tools", `No tool returned this ${what}.${actual}`);
   }
 
