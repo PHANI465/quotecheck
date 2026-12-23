@@ -3,6 +3,8 @@
 Checks whether the prices, payments and other numbers in an AI car-shopping answer came from the
 retailer's own tools.
 
+**Live demo:** https://quotecheck-tau.vercel.app
+
 An AI agent can call the right tool and still tell the customer the wrong thing: another car's
 price, a payment without its loan terms, or a 7-day guarantee nobody offered. QuoteCheck reads the final
 answer, compares each claim with the tool results, and says which claim is wrong and why.
@@ -94,7 +96,8 @@ first run is the closest thing to an honest estimate. Details are in
 
 ## Connect an agent
 
-Over HTTP, with the site running: `http://localhost:3000/api/mcp`. Over stdio:
+Over HTTP: `https://quotecheck-tau.vercel.app/api/mcp`, or `http://localhost:3000/api/mcp` when you run it
+yourself. Over stdio:
 
 ```json
 {
