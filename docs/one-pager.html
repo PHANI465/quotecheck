@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>QuoteCheck: one-page summary</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; }
+  body { width: 8.5in; height: 10.9in; margin: 0; padding: 0.6in 0.7in 0.45in; color: #17233c; font: 10.4pt/1.45 Archivo, "Segoe UI", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1 { margin: 0; font-size: 25pt; line-height: 1.08; letter-spacing: -0.01em; }
+  h2 { margin: 15pt 0 3pt; font-size: 12pt; }
+  p { margin: 0 0 5pt; }
+  .lead { margin-top: 8pt; font-size: 12pt; }
+  .example { margin-top: 13pt; padding: 11pt 14pt; background: #e8eff2; }
+  .example p:last-child { margin: 0; }
+  mark { padding: 0 2pt; border-radius: 2pt; color: inherit; }
+  .good { background: #cdebdc; text-decoration: underline 1.5pt #0a6b4a; text-underline-offset: 2pt; }
+  .bad { background: #fbd3cd; text-decoration: underline wavy 1.2pt #b0211b; text-underline-offset: 2pt; }
+  ul { margin: 0; padding-left: 14pt; }
+  li { margin-bottom: 2.5pt; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { padding: 3pt 8pt 3pt 0; border-bottom: 1px solid #b4c2cb; text-align: left; }
+  footer { margin-top: 13pt; color: #4a5870; font-size: 8.4pt; }
+  a { color: inherit; }
+</style>
+<h1>Did the AI get the price right?</h1>
+<p class="lead">QuoteCheck compares the prices, payments and other numbers in an AI agent&rsquo;s answer with what the retailer&rsquo;s own tools returned.</p>
+
+<div class="example">
+  <p>Customer: I saw SYN-0042 listed for $8,000. Is it still available?</p>
+  <p>Agent: Yes! The <mark class="good">2019 Hyundai Tucson SE</mark> is still available for <mark class="bad">$8,000</mark>. It has <mark class="good">90,988 miles</mark>.</p>
+  <p><strong>The tool returned $10,190.</strong> The agent repeated the customer&rsquo;s number as if it were the price.</p>
+</div>
+
+<h2>Why it matters</h2>
+<p>Shoppers can now ask an AI agent about a car without opening the retailer&rsquo;s site. CarMax launched a ChatGPT app in February 2026, and a third-party developer has published a tool server for Carvana. An agent can call the right tool and still tell the customer the wrong number. With an outside agent, the retailer may never see that answer.</p>
+
+<h2>What it does</h2>
+<ul>
+  <li><strong>Ties each number to a car and a type.</strong> The right price on the wrong car fails.</li>
+  <li><strong>Requires the full payment.</strong> A monthly payment fails without its APR, term and down payment, or if the agent chose the rate and didn&rsquo;t say so.</li>
+  <li><strong>Gives the customer proof.</strong> Every quote is signed, expires in three days, and has a link that shows the official numbers.</li>
+  <li><strong>Gives apps and agents the same answer.</strong> GraphQL and MCP call the same functions.</li>
+</ul>
+
+<h2>Results so far</h2>
+<table>
+  <tr><th>Test</th><th>Faulty answers caught</th><th>False alarms</th></tr>
+  <tr><td>Held-out cases, first run</td><td>22 of 22</td><td>4 of 18, since fixed</td></tr>
+  <tr><td>Random cars with injected errors</td><td>12,741 of 12,741</td><td>0 of 750</td></tr>
+</table>
+<p style="margin-top:5pt">The rules and the tests have the same author, so this shows the rules work as designed. The checker has not yet been measured on answers recorded from real models. That is the next step.</p>
+
+<h2>How it is built</h2>
+<p>TypeScript, React, Next.js, GraphQL and the Model Context Protocol. The checker uses fixed rules and no AI, so it gives the same result every time and can block a release in CI.</p>
+
+<p style="margin-top:12pt"><strong>[Your name]</strong>, [email], [link to the code and demo]</p>
+
+<footer>
+  All cars and prices are made up. This is an independent project, not affiliated with or endorsed by Carvana or CarMax, and it uses no data from either. Sources:
+  <a href="https://s27.q4cdn.com/743947716/files/doc_news/CarMax-Launches-First-of-Its-Kind-Car-Shopping-and-Selling-Experience-in-ChatGPT-App-Store-2026.pdf">CarMax press release, 27 February 2026</a>;
+  <a href="https://glama.ai/mcp/servers/markswendsen-code/mcp-carvana">third-party Carvana server on Glama</a>, seen 23 December 2026.
+</footer>
+</html>
